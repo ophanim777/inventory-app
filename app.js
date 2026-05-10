@@ -4,3 +4,5 @@ const methodOverride = require("method-override");
 
 const categoryRoutes = require("./routes/categoryRoutes");
 const itemRoutes = require("./routes/itemRoutes");
+
+const app = express();
