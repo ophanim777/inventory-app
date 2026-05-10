@@ -1,0 +1,11 @@
+<h1>Categories</h1>
+
+<a href="/categories/new">Add Category</a>
+
+<ul>
+  <% categories.forEach(category => { %>
+    <li>
+      <%= category.name %>
+    </li>
+  <% }) %>
+</ul>
