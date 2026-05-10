@@ -20,3 +20,25 @@ exports.createItemForm = async (req, res) => {
     categories: categories.rows,
   });
 };
+
+exports.createItem = async (req, res) => {
+  const {
+    name,
+    description,
+    price,
+    stock,
+    brand,
+    category_id,
+  } = req.body;
+
+  await pool.query(
+    `
+    INSERT INTO items
+    (name, description, price, stock, brand, category_id)
+    VALUES ($1,$2,$3,$4,$5,$6)
+    `,
+    [name, description, price, stock, brand, category_id]
+  );
+
+  res.redirect("/items");
+};
