@@ -7,3 +7,7 @@ exports.getAllCategories = async (req, res) => {
     categories: result.rows,
   });
 };
+
+exports.createCategoryForm = (req, res) => {
+  res.render("categories/form");
+};
