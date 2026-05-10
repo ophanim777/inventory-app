@@ -12,3 +12,11 @@ exports.getAllItems = async (req, res) => {
     items: result.rows,
   });
 };
+
+exports.createItemForm = async (req, res) => {
+  const categories = await pool.query("SELECT * FROM categories");
+
+  res.render("items/form", {
+    categories: categories.rows,
+  });
+};
