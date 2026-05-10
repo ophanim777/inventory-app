@@ -17,3 +17,7 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/categories", categoryRoutes);
 app.use("/items", itemRoutes);
+
+app.get("/", (req, res) => {
+  res.render("index");
+});
