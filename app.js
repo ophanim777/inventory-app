@@ -1,3 +1,6 @@
 const express = require("express");
 const path = require("path");
 const methodOverride = require("method-override");
+
+const categoryRoutes = require("./routes/categoryRoutes");
+const itemRoutes = require("./routes/itemRoutes");
