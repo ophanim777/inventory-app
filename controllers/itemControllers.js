@@ -61,3 +61,42 @@ exports.updateItemForm = async (req, res) => {
     categories: categoryResult.rows,
   });
 };
+
+exports.updateItem = async (req, res) => {
+
+  const itemId = req.params.id;
+
+  const {
+    name,
+    description,
+    price,
+    stock,
+    brand,
+    category_id,
+  } = req.body;
+
+  await pool.query(
+    `
+    UPDATE items
+    SET
+      name = $1,
+      description = $2,
+      price = $3,
+      stock = $4,
+      brand = $5,
+      category_id = $6
+    WHERE id = $7
+    `,
+    [
+      name,
+      description,
+      price,
+      stock,
+      brand,
+      category_id,
+      itemId,
+    ]
+  );
+
+  res.redirect("/items");
+};
