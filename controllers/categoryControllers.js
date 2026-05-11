@@ -22,3 +22,17 @@ exports.createCategory = async (req, res) => {
 
   res.redirect("/categories");
 };
+
+exports.updateCategoryForm = async (req, res) => {
+
+  const categoryId = req.params.id;
+
+  const result = await pool.query(
+    "SELECT * FROM categories WHERE id = $1",
+    [categoryId]
+  );
+
+  res.render("categories/edit", {
+    category: result.rows[0],
+  });
+};
