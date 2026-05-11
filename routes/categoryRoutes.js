@@ -10,4 +10,6 @@ router.post("/new", categoryController.createCategory);
 router.get("/:id/edit", categoryController.updateCategoryForm);
 router.put("/:id", categoryController.updateCategory);
 
+router.delete("/:id", categoryController.deleteCategory);
+
 module.exports = router;
