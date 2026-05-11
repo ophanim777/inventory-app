@@ -1,0 +1,12 @@
+<h1>Items</h1>
+
+<a href="/items/new">Add Item</a>
+
+<ul>
+  <% items.forEach(item => { %>
+    <li>
+      <%= item.name %> -
+      <%= item.category_name %>
+    </li>
+  <% }) %>
+</ul>
