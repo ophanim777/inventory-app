@@ -42,3 +42,22 @@ exports.createItem = async (req, res) => {
 
   res.redirect("/items");
 };
+
+exports.updateItemForm = async (req, res) => {
+
+  const itemId = req.params.id;
+
+  const itemResult = await pool.query(
+    "SELECT * FROM items WHERE id = $1",
+    [itemId]
+  );
+
+  const categoryResult = await pool.query(
+    "SELECT * FROM categories"
+  );
+
+  res.render("items/edit", {
+    item: itemResult.rows[0],
+    categories: categoryResult.rows,
+  });
+};
