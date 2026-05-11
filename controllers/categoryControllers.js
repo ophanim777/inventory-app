@@ -36,3 +36,23 @@ exports.updateCategoryForm = async (req, res) => {
     category: result.rows[0],
   });
 };
+
+exports.updateCategory = async (req, res) => {
+
+  const categoryId = req.params.id;
+
+  const { name, description } = req.body;
+
+  await pool.query(
+    `
+    UPDATE categories
+    SET
+      name = $1,
+      description = $2
+    WHERE id = $3
+    `,
+    [name, description, categoryId]
+  );
+
+  res.redirect("/categories");
+};
