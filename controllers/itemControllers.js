@@ -100,3 +100,15 @@ exports.updateItem = async (req, res) => {
 
   res.redirect("/items");
 };
+
+exports.deleteItem = async (req, res) => {
+
+  const itemId = req.params.id;
+
+  await pool.query(
+    "DELETE FROM items WHERE id = $1",
+    [itemId]
+  );
+
+  res.redirect("/items");
+};
