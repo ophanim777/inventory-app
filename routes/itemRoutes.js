@@ -10,5 +10,6 @@ router.post("/new", itemController.createItem);
 router.get("/:id/edit", itemController.updateItemForm);
 router.put("/:id", itemController.updateItem);
 
+router.delete("/:id", itemController.deleteItem);
 
 module.exports = router;
