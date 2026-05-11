@@ -7,4 +7,7 @@ router.get("/", categoryController.getAllCategories);
 router.get("/new", categoryController.createCategoryForm);
 router.post("/new", categoryController.createCategory);
 
+router.get("/:id/edit", categoryController.updateCategoryForm);
+router.put("/:id", categoryController.updateCategory);
+
 module.exports = router;
