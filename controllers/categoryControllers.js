@@ -56,3 +56,15 @@ exports.updateCategory = async (req, res) => {
 
   res.redirect("/categories");
 };
+
+exports.deleteCategory = async (req, res) => {
+
+  const categoryId = req.params.id;
+
+  await pool.query(
+    "DELETE FROM categories WHERE id = $1",
+    [categoryId]
+  );
+
+  res.redirect("/categories");
+};
